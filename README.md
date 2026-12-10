@@ -1,37 +1,35 @@
 # WST2 – Authentication, Authorization & Access Control
 
-Student repository for the WST2 hands-on activities (Activities 1–3).
+Combined PHP/MySQL source for Activities 1–3, based on the supplied NEMSU Cantilan student handout.
 
-## Activities and required submissions
+## Structure
+- `wst2_auth/` – combined application source
+- Activity 1 – registration, secure login, password hashing, session management and 15-minute lockout after five failures
+- Activity 2 – admin/instructor/student role checks, protected pages, 403 page and student-own-grades restriction
+- Activity 3 – forum post deletion protected by login, POST, CSRF token, ownership condition and audit logging
 
-### Activity 1 – Secure Login System
-- Complete source code for the `wst2_auth` project.
-- SQL export of the `users` table.
-- Screenshot showing password hashes in the `password_hash` column.
-- Screenshot of a successful login/dashboard.
-- Screenshot showing the generic failed-login message.
+## Local setup
+1. Start Apache and MySQL in XAMPP.
+2. Copy `wst2_auth` into `C:\xampp\htdocs\` and keep the folder name unchanged.
+3. Create database `wst2_auth` with collation `utf8mb4_unicode_ci`.
+4. Run, in order: `database/01_users_table.sql`, `database/02_grades_table.sql`, `database/03_posts_table.sql`.
+5. Check `config/db.php` if your local MySQL credentials differ.
+6. Register four test accounts; change one to admin and one to instructor in phpMyAdmin. Keep two as students.
+7. Enter sample grades and test the role access matrix.
 
-### Activity 2 – Role-Based Dashboard
-- Updated source code, if requested by the instructor.
-- A 1–2 minute screen recording showing the admin, instructor, and student roles.
-- Demonstration of allowed pages and 403 denials by typing URLs directly.
-- Include the student-own-record test and the logged-out access test.
-- Completed typed-URL test plan.
+## Role access matrix
+| Page | Admin | Instructor | Student |
+|---|---|---|---|
+| admin/manage_users.php | Allow | Deny | Deny |
+| instructor/encode_grades.php | Allow | Allow | Deny |
+| student/my_grades.php | Deny | Deny | Allow |
 
-### Activity 3 – Access Control Bug Hunt
-- One-page PDF write-up.
-- At least four security problems, with their risks and fixes.
-- Complete secure rewrite of `delete_post.php`.
+## Security controls
+Prepared statements, password_hash/password_verify, generic login errors, session ID regeneration, hardened session cookies, logout destruction, failed-login lockout, server-side role enforcement, session-derived student ID, POST-only deletion, CSRF verification, owner-only deletion and audit logging.
 
-## Project setup
-1. Use PHP 8+ with XAMPP or Laragon and MySQL/MariaDB.
-2. Create the `wst2_auth` database using `utf8mb4_unicode_ci`.
-3. Keep the project folder named `wst2_auth`.
-4. Run the activity SQL scripts in order as directed by the student handout.
-5. Test only on your own localhost environment.
+## Submission evidence still to collect
+- Activity 1: actual users SQL export and three genuine screenshots (password hashes, successful login, failed login).
+- Activity 2: filled typed-URL test plan and 1–2 minute recording showing all roles plus tests 10 and 11.
+- Activity 3: one-page PDF write-up, then confirm it matches the final tested code.
 
-## Submission status
-This repository has been initialized. The project source archive and the remaining activity evidence still need to be added and verified. Do not treat this README alone as a completed submission.
-
-## Reference
-Follow the official WST2 Student Handout for exact task instructions, tests, deliverables, and scoring criteria.
+**Important:** Source code is prepared from the provided starter kit. It has not been run against your local XAMPP database in this workspace. Test all features locally and record actual results before submitting. Do not claim untested results.
